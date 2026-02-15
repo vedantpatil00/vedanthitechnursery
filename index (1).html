@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedant Hitech Nursery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== LIQUID GLASS DESIGN SYSTEM ===== */
+:root{
+	--brand:#2e7d32;
+	--brand-dark:#1b5e20;
+	--brand-light:#4caf50;
+	--muted:#e8f5e9;
+	--glass:rgba(255,255,255,0.18);
+	--glass-strong:rgba(255,255,255,0.35);
+	--glass-border:rgba(255,255,255,0.45);
+	--glass-glow:rgba(46,125,50,0.08);
+	--light-green:#e6fbef;
+	--mid-green:#cfeedd;
+	--deep-green:#0b3b12;
+	--nav-height:92px;
+	--nav-mobile-height:84px;
+	--radius-lg:24px;
+	--radius-md:16px;
+	--radius-sm:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;scroll-behavior:smooth;}
+
+/* ===== ANIMATED BACKGROUND ===== */
+body{
+	background:
+		radial-gradient(ellipse 80% 50% at 20% 10%, rgba(46,125,50,0.08), transparent),
+		radial-gradient(ellipse 60% 40% at 80% 80%, rgba(76,175,80,0.06), transparent),
+		radial-gradient(ellipse 50% 50% at 50% 50%, rgba(200,240,210,0.3), transparent),
+		linear-gradient(160deg, #eafff0 0%, #d4f5dc 30%, #e8fce8 60%, #f0fff4 100%);
+	background-attachment:fixed;
+	color:var(--brand-dark);
+	padding-top:var(--nav-height);
+	min-height:100vh;
+	overflow-x:hidden;
+}
+
+/* Animated floating orbs behind content */
+body::before,body::after{
+	content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+	filter:blur(80px);opacity:0.4;
+}
+body::before{
+	width:500px;height:500px;top:-100px;left:-100px;
+	background:radial-gradient(circle,rgba(46,125,50,0.15),transparent 70%);
+	animation:floatOrb 20s ease-in-out infinite;
+}
+body::after{
+	width:400px;height:400px;bottom:-50px;right:-80px;
+	background:radial-gradient(circle,rgba(76,175,80,0.12),transparent 70%);
+	animation:floatOrb 25s ease-in-out infinite reverse;
+}
+
+@keyframes floatOrb{
+	0%,100%{transform:translate(0,0) scale(1)}
+	25%{transform:translate(60px,40px) scale(1.1)}
+	50%{transform:translate(-30px,80px) scale(0.95)}
+	75%{transform:translate(40px,-20px) scale(1.05)}
+}
+
+/* ===== LIQUID GLASS MIXIN CLASSES ===== */
+
+/* ===== NAVBAR — liquid glass ===== */
+nav{
+	position:fixed;top:0;left:0;width:100%;z-index:1000;
+	background:linear-gradient(135deg,
+		rgba(255,255,255,0.65),
+		rgba(232,255,238,0.5),
+		rgba(246,255,249,0.6));
+	backdrop-filter:blur(20px) saturate(1.4);
+	-webkit-backdrop-filter:blur(20px) saturate(1.4);
+	border-bottom:1px solid rgba(255,255,255,0.5);
+	box-shadow:
+		0 4px 30px rgba(11,59,18,0.06),
+		inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.nav-container{width:90%;max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+
+nav a{
+	margin-left:20px;text-decoration:none;color:var(--brand-dark);font-weight:600;
+}
+
+/* ===== HERO ===== */
+.hero{
+	height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+	text-align:center;padding:20px;position:relative;overflow:clip;
+}
+
+.hero h1{
+	font-size:3.2rem;margin-bottom:12px;letter-spacing:0.5px;
+	background:linear-gradient(135deg, var(--deep-green), var(--brand), var(--brand-light));
+	-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+	background-clip:text;
+	transition:transform 420ms cubic-bezier(.2,.9,.3,1), opacity 420ms ease;
+}
+.hero.show h1{transform:translateY(-6px);opacity:1}
+.hero p{font-size:1.15rem;margin-bottom:25px;opacity:.95}
+
+/* Hero dot pattern */
+.hero::before{
+	content:"";position:absolute;left:0;right:0;top:18%;height:60%;
+	background-image:radial-gradient(rgba(15,56,18,0.035) 1.5px, transparent 1.5px);
+	background-size:18px 18px;opacity:.6;pointer-events:none;
+}
+
+/* ===== BUTTONS — glass style ===== */
+.btn{
+	padding:14px 28px;
+	background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+	color:white;border:none;border-radius:var(--radius-md);
+	cursor:pointer;font-weight:600;font-size:0.95rem;
+	transition:.3s transform, .3s box-shadow, .3s background;
+	box-shadow:
+		0 8px 24px rgba(46,125,50,0.2),
+		inset 0 1px 0 rgba(255,255,255,0.15);
+	position:relative;overflow:hidden;
+}
+.btn::before{
+	content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+	background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.15) 50%,transparent 60%);
+	transition:transform .5s ease;transform:translateX(-100%);
+}
+.btn:hover::before{transform:translateX(100%)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(46,125,50,0.22)}
+
+.secondary{
+	background:rgba(255,255,255,0.4);
+	backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+	border:1.5px solid rgba(46,125,50,0.15);
+	color:var(--brand-dark);
+	box-shadow:0 4px 16px rgba(46,125,50,0.06),inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.secondary:hover{background:rgba(255,255,255,0.6);border-color:rgba(46,125,50,0.25)}
+
+/* ===== CARDS — liquid glass ===== */
+.section{padding:90px 20px;text-align:center;position:relative;z-index:1;}
+
+.grid{
+	display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+	gap:30px;margin-top:40px;max-width:1200px;margin-left:auto;margin-right:auto;
+}
+
+.card{
+	background:linear-gradient(145deg,
+		rgba(255,255,255,0.7),
+		rgba(255,255,255,0.3));
+	backdrop-filter:blur(16px) saturate(1.3);
+	-webkit-backdrop-filter:blur(16px) saturate(1.3);
+	padding:18px;border-radius:var(--radius-lg);
+	border:1px solid rgba(255,255,255,0.55);
+	box-shadow:
+		0 8px 32px rgba(16,24,16,0.08),
+		0 2px 8px rgba(16,24,16,0.04),
+		inset 0 1px 0 rgba(255,255,255,0.7);
+	transition:.35s transform cubic-bezier(.2,.9,.3,1), .35s box-shadow, .35s border-color;
+	position:relative;overflow:hidden;
+}
+
+/* Glass highlight shimmer on cards */
+.card::before{
+	content:"";position:absolute;top:0;left:0;right:0;height:50%;
+	background:linear-gradient(180deg,rgba(255,255,255,0.25),transparent);
+	border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+	pointer-events:none;
+}
+
+.card:hover{
+	transform:translateY(-10px);
+	box-shadow:
+		0 20px 50px rgba(16,24,16,0.12),
+		0 4px 12px rgba(16,24,16,0.06),
+		inset 0 1px 0 rgba(255,255,255,0.8);
+	border-color:rgba(255,255,255,0.7);
+}
+
+.card h3{color:#0a2e10}
+.card .desc{color:#2a5a30}
+.card .price{color:#1b5e20;font-weight:700}
+
+.card img{
+	width:100%;height:220px;object-fit:cover;
+	border-radius:var(--radius-sm);margin-bottom:12px;
+	border:1px solid rgba(255,255,255,0.3);
+}
+
+.buy{
+	margin-top:10px;padding:10px 18px;border:none;
+	background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+	color:white;border-radius:var(--radius-sm);cursor:pointer;
+	position:relative;overflow:hidden;font-weight:600;
+	box-shadow:0 4px 14px rgba(46,125,50,0.18),inset 0 1px 0 rgba(255,255,255,0.1);
+	transition:.2s transform,.2s box-shadow;
+}
+.buy:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(46,125,50,0.22)}
+
+.buy:hover::after{
+	content:"Coming Soon";position:absolute;inset:0;
+	background:linear-gradient(135deg,var(--brand-dark),#0d3e10);
+	display:flex;justify-content:center;align-items:center;
+	font-weight:700;
+}
+
+.price{display:block;margin-top:8px;font-weight:700;color:var(--brand-dark)}
+
+/* ===== CONTACT — liquid glass ===== */
+.contact-box{
+	max-width:1100px;margin:auto;
+	display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+	gap:28px;margin-top:40px;
+}
+
+.contact-card{
+	background:linear-gradient(145deg,rgba(255,255,255,0.5),rgba(255,255,255,0.2));
+	backdrop-filter:blur(18px) saturate(1.3);
+	-webkit-backdrop-filter:blur(18px) saturate(1.3);
+	padding:22px;border-radius:var(--radius-md);
+	border:1px solid rgba(255,255,255,0.45);
+	box-shadow:
+		0 8px 24px rgba(8,16,8,0.06),
+		inset 0 1px 0 rgba(255,255,255,0.5);
+	text-align:center;
+	transition:.3s transform,.3s box-shadow,.3s border-color;
+}
+.contact-card:hover{
+	transform:translateY(-4px);
+	box-shadow:0 16px 40px rgba(8,16,8,0.1),inset 0 1px 0 rgba(255,255,255,0.7);
+	border-color:rgba(255,255,255,0.6);
+}
+
+.contact-card p,
+.contact-card a{word-break:break-word;overflow-wrap:anywhere;text-align:center}
+
+.contact-card.timing{display:flex;align-items:center;justify-content:center}
+
+/* ===== ABOUT — liquid glass box + collage ===== */
+.glass-wrap{
+	display:flex;align-items:center;justify-content:space-between;
+	max-width:1100px;margin:22px auto 60px;padding:0 16px;gap:28px;
+	position:relative;z-index:1;
+}
+.glass-box{
+	flex:1;
+	background:linear-gradient(160deg,
+		rgba(255,255,255,0.55),
+		rgba(240,255,240,0.35),
+		rgba(235,252,238,0.25));
+	backdrop-filter:blur(20px) saturate(1.4);
+	-webkit-backdrop-filter:blur(20px) saturate(1.4);
+	border-radius:var(--radius-lg);padding:28px 32px;
+	color:var(--deep-green);
+	border:1px solid rgba(255,255,255,0.5);
+	box-shadow:
+		0 16px 48px rgba(11,59,18,0.08),
+		0 4px 12px rgba(11,59,18,0.04),
+		inset 0 1px 0 rgba(255,255,255,0.6);
+	text-align:left;
+	position:relative;overflow:hidden;
+}
+
+/* Glass highlight on about box */
+.glass-box::before{
+	content:"";position:absolute;top:0;left:0;right:0;height:40%;
+	background:linear-gradient(180deg,rgba(255,255,255,0.2),transparent);
+	pointer-events:none;border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.glass-box h3{margin-bottom:8px;color:var(--brand-dark)}
+.glass-box h4{margin-top:16px;margin-bottom:6px;color:var(--brand);font-size:0.95rem;letter-spacing:0.5px}
+.glass-box p{color:rgba(15,56,18,0.95);line-height:1.7}
+.glass-box ul{padding-left:18px;margin-bottom:6px;line-height:1.7;color:rgba(15,56,18,0.88)}
+.glass-actions{display:flex;gap:12px;justify-content:flex-start;margin-top:14px}
+
+.collage{flex:0 0 300px;position:relative;width:300px;height:260px}
+.collage-item{
+	position:absolute;width:140px;height:140px;
+	border-radius:var(--radius-sm);
+	background:linear-gradient(135deg,#f6fff7,#e6f7e9);
+	display:block;object-fit:cover;
+	color:rgba(27,94,32,0.6);font-size:16px;
+	border:2px solid rgba(255,255,255,0.7);
+	box-shadow:0 12px 30px rgba(16,24,16,0.12),inset 0 1px 0 rgba(255,255,255,0.4);
+	overflow:hidden;
+	transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s cubic-bezier(.2,.9,.3,1),filter .35s ease;
+	cursor:pointer;transform-origin:center;
+}
+.collage-item:nth-child(1){left:50%;top:50%;transform:translate(-50%,-50%);z-index:30}
+.collage-item:nth-child(2){left:52%;top:6%;transform:translate(-10%,-6%) rotate(-6deg);z-index:20}
+.collage-item:nth-child(3){left:6%;top:62%;transform:translate(-6%,-62%) rotate(6deg);z-index:25}
+
+.collage-item:hover{transform:scale(1.22) translateY(-10px) rotate(0deg);z-index:90;box-shadow:0 26px 56px rgba(16,24,16,0.26)}
+.collage-item:focus{transform:scale(1.22) translateY(-10px) rotate(0deg);z-index:90;box-shadow:0 26px 56px rgba(16,24,16,0.26);outline:none}
+
+/* ===== PLANTS SECTION — glass overlay on dark bg ===== */
+#plants{
+	background:linear-gradient(180deg,#0a2e0e 0%,#143f18 40%,#1b5e20 100%);
+	color:#fff;position:relative;
+}
+#plants::before{
+	content:"";position:absolute;inset:0;
+	background-image:radial-gradient(rgba(255,255,255,0.03) 1px,transparent 1px);
+	background-size:20px 20px;pointer-events:none;
+}
+#plants h2{color:#fff}
+#plants .card{
+	background:linear-gradient(145deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04));
+	border:1px solid rgba(255,255,255,0.12);
+	box-shadow:0 8px 32px rgba(0,0,0,0.2),inset 0 1px 0 rgba(255,255,255,0.1);
+}
+#plants .card::before{
+	background:linear-gradient(180deg,rgba(255,255,255,0.06),transparent);
+}
+#plants .card:hover{
+	border-color:rgba(255,255,255,0.2);
+	box-shadow:0 20px 50px rgba(0,0,0,0.3),inset 0 1px 0 rgba(255,255,255,0.15);
+}
+#plants .card h3{color:#efffef}
+#plants .card .desc{color:rgba(220,255,225,0.85)}
+#plants .card .price{color:#80e27e}
+#plants .badge{background:rgba(255,255,255,0.1);color:#a5d6a7}
+
+/* ===== SOCIAL BUTTONS — glass ===== */
+.whatsapp{
+	display:inline-block;margin-top:10px;padding:12px 20px;
+	background:linear-gradient(135deg,#25D366,#128C7E);
+	color:white;border-radius:var(--radius-sm);text-decoration:none;
+	position:relative;overflow:hidden;font-weight:600;
+	transition:transform .25s ease,box-shadow .25s ease;
+	box-shadow:0 6px 20px rgba(37,211,102,0.2),inset 0 1px 0 rgba(255,255,255,0.15);
+}
+
+.whatsapp::after{
+	content: attr(data-hover);position:absolute;inset:0;
+	display:flex;align-items:center;justify-content:center;
+	background:rgba(0,0,0,0.18);backdrop-filter:blur(4px);
+	color:#fff;opacity:0;transform:translateY(6px);
+	transition:opacity .2s ease,transform .2s ease;font-weight:700;
+}
+
+.whatsapp:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(37,211,102,0.25)}
+.whatsapp:hover::after{opacity:1;transform:translateY(0)}
+
+.insta{
+	background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);
+	padding:12px 20px;color:white;border-radius:var(--radius-sm);
+	display:inline-block;text-decoration:none;font-weight:600;
+	box-shadow:0 6px 20px rgba(221,42,123,0.2),inset 0 1px 0 rgba(255,255,255,0.15);
+	transition:transform .25s ease,box-shadow .25s ease;
+}
+.insta:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(221,42,123,0.25)}
+
+/* ===== MAP ===== */
+.map{
+	margin-top:40px;border-radius:var(--radius-lg);overflow:hidden;
+	box-shadow:0 10px 40px rgba(0,0,0,0.12);
+	border:1px solid rgba(255,255,255,0.3);
+}
+
+/* ===== HERO DECORATIONS ===== */
+.hero-decor{position:absolute;left:0;right:0;top:0;height:140px;opacity:.9;pointer-events:none}
+.hero-decor2{position:absolute;right:2%;top:6%;width:220px;height:220px;opacity:0.06;transform:rotate(12deg);z-index:1;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:900px}
+.lead{max-width:720px;margin:12px auto;color:#245e2b}
+.hero-ctas{display:flex;gap:12px;justify-content:center}
+
+/* ===== SECTION DIVIDERS — wavy glass ===== */
+.section-divider{display:block;width:100%;height:60px;margin-top:18px}
+
+/* Decorative divider between sections */
+.wave-divider{
+	width:100%;height:80px;display:block;position:relative;overflow:hidden;
+}
+
+/* ===== GLASS FEATURES (icons) ===== */
+.glass-features{
+	display:flex;gap:18px;margin-top:14px;align-items:center;
+}
+.feature{
+	display:flex;flex-direction:column;align-items:center;
+	color:var(--brand-dark);font-size:13px;
+	background:rgba(255,255,255,0.3);
+	backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+	padding:12px 16px;border-radius:var(--radius-sm);
+	border:1px solid rgba(255,255,255,0.4);
+	transition:.25s transform,.25s box-shadow;
+}
+.feature:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(46,125,50,0.1)}
+.feature svg{width:28px;height:28px;fill:var(--brand);margin-bottom:6px}
+
+/* ===== NAV DETAILS ===== */
+.nav-left{display:flex;flex-direction:column;gap:8px}
+.nav-right{display:flex;align-items:center;gap:20px}
+.logo{font-size:1.25rem}
+.tag{font-size:1rem;color:rgba(27,94,32,0.9)}
+.nav-meta{font-size:0.9rem;color:rgba(11,59,18,0.9);margin-top:6px;line-height:1.25}
+.nav-meta a{color:var(--brand-dark);text-decoration:underline}
+.nav-right a{
+	color:var(--brand-dark);text-decoration:none;font-weight:600;font-size:1rem;
+	padding:6px 12px;border-radius:var(--radius-sm);
+	transition:all .2s ease;
+}
+.nav-right a:hover{background:rgba(46,125,50,0.08);transform:translateY(-2px)}
+.nav-right .phone{
+	background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+	color:#fff;padding:10px 16px;border-radius:var(--radius-md);
+	font-weight:700;font-size:1.12rem;
+	box-shadow:0 4px 16px rgba(46,125,50,0.2),inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.badge{background:rgba(46,125,50,0.12);color:var(--brand-dark);font-size:.75rem;padding:4px 8px;border-radius:999px;margin-left:8px}
+.desc{font-size:.95rem;color:#22562a;margin-top:8px}
+.card-body{padding:6px 2px}
+.card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+
+/* ===== FOOTER — glass ===== */
+footer{
+	text-align:center;padding:28px 20px;
+	background:linear-gradient(135deg,rgba(255,255,255,0.4),rgba(232,255,238,0.3));
+	backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+	border-top:1px solid rgba(255,255,255,0.4);
+}
+footer p{margin:0;font-size:0.95rem;color:rgba(10,20,12,0.72)}
+
+/* ===== SCROLL REVEAL ANIMATION ===== */
+.reveal{
+	opacity:0;transform:translateY(30px);
+	transition:opacity 0.7s cubic-bezier(.2,.9,.3,1),transform 0.7s cubic-bezier(.2,.9,.3,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Stagger children */
+.reveal-stagger .card, .reveal-stagger .contact-card{
+	opacity:0;transform:translateY(24px);
+	transition:opacity 0.5s cubic-bezier(.2,.9,.3,1),transform 0.5s cubic-bezier(.2,.9,.3,1);
+}
+.reveal-stagger .card.visible, .reveal-stagger .contact-card.visible{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:720px){
+	body{padding-top:var(--nav-mobile-height)}
+	.nav-container{padding:8px 12px}
+	.nav-right .phone{font-size:1rem;padding:8px 10px}
+	.nav-right{gap:10px}
+	.hero h1{font-size:2.1rem}
+	.nav-left{display:none}
+
+	.glass-wrap{flex-direction:column-reverse;align-items:center;gap:20px;margin-bottom:40px}
+	.glass-box{text-align:center}
+	.collage{position:relative;width:100%;height:auto;display:flex;gap:10px;justify-content:center;margin-bottom:20px;flex-shrink:0}
+	.collage-item{position:static;width:100px;height:100px;transform:none;flex-shrink:0;display:block;object-fit:cover}
+	.collage-item:hover,.collage-item:focus{transform:scale(1.06) translateY(-4px);box-shadow:0 12px 26px rgba(16,24,16,0.18)}
+
+	.glass-features{justify-content:center;flex-wrap:wrap}
+	.grid{gap:20px}
+
+	body::before{width:250px;height:250px}
+	body::after{width:200px;height:200px}
+}
+
+/* ===== CONTACT PERSON STYLING ===== */
+.contact-person{margin-top:4px;font-weight:600;color:var(--brand-dark)}
+</style>
+</head>
+
+<body>
+
+<nav>
+	<div class="nav-container">
+	<div class="nav-left">
+<h3 class="logo">Vedant Hitech Nursery <span class="leaf">🌿</span></h3>
+<div class="tag">Plants • Nursery • Supplies</div>
+<div class="nav-meta">
+	<div>UDYAM-MH-14-0040383 • Type: Micro • ESIC No: 25000367100000999</div>
+	<div>Labour Licence No: 1-7590-2998-1 • EPF No: KDNSK3648823000</div>
+	<div>Email: <a href="mailto:vedanthitechnursery@gmail.com">vedanthitechnursery@gmail.com</a></div>
+</div>
+</div>
+
+	<div class="nav-right">
+		<a href="#plants">Plants</a>
+		<a href="#contact">Contact</a>
+		<a class="phone" href="tel:+919637291969">+91 96372 91969</a>
+	</div>
+	</div>
+</nav>
+
+<section class="hero">
+<svg class="hero-decor" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#e9fff0"/><stop offset="1" stop-color="#d8f8e0"/></linearGradient></defs><path d="M0,120 C150,200 350,0 800,120 L800,200 L0,200 Z" fill="url(#g)"></path></svg>
+<div class="hero-decor2" aria-hidden="true">
+	<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+		<g fill="none" fill-rule="evenodd">
+			<path d="M40 140c20-40 80-60 110-40 30 20 30 60 10 80-20 20-70 10-110-40z" fill="#143f1a" opacity="0.9"/>
+			<path d="M30 120c18-30 60-45 90-30s28 50 8 70c-20 20-70 8-98-40z" fill="#1e5e2b" opacity="0.6"/>
+		</g>
+	</svg>
+</div>
+<div class="hero-content">
+<h1>Bring Nature Closer To Home</h1>
+<p class="lead">Healthy Plants • Fresh Air • Happy Life — Quality plants and gardening supplies for every home.</p>
+<div class="hero-ctas">
+<button class="btn" onclick="document.getElementById('plants').scrollIntoView()">Explore Plants</button>
+<a class="btn secondary" href="#contact">Contact Us</a>
+</div>
+</div>
+</section>
+
+<!-- About section with glass box and collage -->
+<div class="glass-wrap reveal">
+	<div class="glass-box">
+		<h3>ABOUT US</h3>
+		<p><strong>Vedant Hitech Nursery</strong> offers a wide range of high-quality plants and garden solutions. We provide plants suitable for homes, gardens, landscaping projects, and commercial spaces. Our team focuses on healthy stock, sustainable practices, and expert guidance to help you bring nature closer to your space.</p>
+
+		<h4>WE SPECIALIZE IN</h4>
+		<ul>
+			<li>Ornamental &amp; Flowering Plants (Bougainvillea, Hibiscus, Ixora)</li>
+			<li>Indoor Plants (Money Plant, Areca Palm, Snake Plant, ZZ Plant)</li>
+			<li>Outdoor Shrubs and Trees</li>
+			<li>Fruit Plants (Mango, Guava, Lemon, Papaya)</li>
+			<li>Medicinal &amp; Herbal Plants (Tulsi, Aloe Vera, Lemongrass)</li>
+			<li>Seasonal Flowering Plants and Seedlings</li>
+			<li>Lawn Grass &amp; Ground Covers</li>
+			<li>Pots, Planters, and Organic Fertilizers</li>
+		</ul>
+
+		<h4>OUR SERVICES</h4>
+		<ul>
+			<li>Landscape design and maintenance</li>
+			<li>Garden setup for homes, bungalows, and offices</li>
+			<li>Lawn development and care</li>
+			<li>Supply of plants in bulk for government and private projects</li>
+			<li>Expert guidance on plant care and garden layout</li>
+		</ul>
+
+		<h4>WHY CHOOSE US</h4>
+		<ul>
+			<li>Wide variety of healthy plants</li>
+			<li>Affordable rates for wholesale and retail</li>
+			<li>Professional garden maintenance support</li>
+			<li>Custom landscaping for every budget</li>
+			<li>Eco-friendly fertilizers and soil mixes</li>
+		</ul>
+
+		<div class="glass-actions">
+			<button class="btn" onclick="document.getElementById('plants').scrollIntoView({behavior:'smooth'})">Our Plants</button>
+			<a class="btn secondary" href="#contact">Get In Touch</a>
+		</div>
+
+		<div class="glass-features" aria-hidden="true">
+		  <div class="feature">
+		    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C8 6 3 7 2 11c-1 4 3 7 10 11 7-4 11-7 10-11-1-4-6-5-10-9z"/></svg>
+		    <span>Healthy Stock</span>
+		  </div>
+		  <div class="feature">
+		    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
+		    <span>Expert Advice</span>
+		  </div>
+		</div>
+
+		<!-- decorative divider -->
+		<svg class="section-divider" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 C300,80 900,0 1200,80 L1200,120 L0,120 Z" fill="rgba(255,255,255,0.18)"/></svg>
+	</div>
+
+	<div class="collage" aria-hidden="true">
+		<img src="img/nursery-left.jpg.webp" alt="Nursery left view" class="collage-item">
+		<img src="img/nursery-middle.jpg.jpg" alt="Nursery middle - roses" class="collage-item">
+		<img src="img/nursery-right.jpg.webp" alt="Nursery right view" class="collage-item">
+	</div>
+</div>
+
+<section id="plants" class="section">
+<h2 class="reveal">Our Plants</h2>
+
+<div class="grid reveal-stagger">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735">
+<div class="card-body">
+<h3>Money Plant <span class="badge">Popular</span></h3>
+<p class="desc">Easy-care indoor plant, great for beginners.</p>
+<div class="card-footer"><span class="price">₹200.00</span><button class="buy">Buy</button></div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6">
+<div class="card-body">
+<h3>Snake Plant</h3>
+<p class="desc">Low-light tolerant, purifies indoor air.</p>
+<div class="card-footer"><span class="price">₹120.00</span><button class="buy">Buy</button></div>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09">
+<div class="card-body">
+<h3>Rose Plant</h3>
+<p class="desc">Fragrant blooms for outdoor gardens and balconies.</p>
+<div class="card-footer"><span class="price">₹200.00</span><button class="buy">Buy</button></div>
+</div>
+</div>
+
+<div class="card">
+<img src="img/1kg.jpg.png" alt="VR Fertilizer 1kg">
+<div class="card-body">
+<h3>VR Fertilizer 1kg <span class="badge">Organic</span></h3>
+<p class="desc">100% organic manure — "The Boss of Soil". Rich in nutrients for healthy plant growth.</p>
+<p style="font-size:0.85rem;color:#555;margin-top:6px;line-height:1.4"><strong>Composition:</strong> Moisture 25% • Organic Carbon 14% • Nitrogen 1.5% • Phosphate 0.5% • Potash 0.5%</p>
+<div class="card-footer"><span class="price">₹50.00</span><button class="buy">Buy</button></div>
+</div>
+</div>
+
+<div class="card">
+<img src="img/30kg.jpg.png" alt="Manure">
+<div class="card-body">
+<h3>Manure <span class="badge">Organic</span></h3>
+<p class="desc">Rich organic manure for soil enrichment.</p>
+<div class="card-footer"><span class="price">₹400.00 – ₹550.00</span><button class="buy">Buy</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="section">
+<h2 class="reveal">Contact Us</h2>
+
+<div class="contact-box reveal-stagger">
+<div class="contact-card">
+<h3>📍 Address</h3>
+<p>guto-266 in front of HP PETROL PUMP - SHIVKRUPA PETROLEUM guto-266 At:, Tq:, Bhortek, Yawal, Maharashtra 425503</p>
+</div>
+
+<div class="contact-card">
+<h3>📞 Call</h3>
+<p><a href="tel:+919637291969">+91 96372 91969</a></p>
+<p class="contact-person">M.R Rushikesh Patil</p>
+<a class="whatsapp" data-hover="WhatsApp Chat" href="https://wa.me/919637291969">WhatsApp Chat</a>
+</div>
+
+<div class="contact-card">
+<h3>📷 Instagram</h3>
+<p><a href="https://www.instagram.com/vedanthitech/?hl=en" target="_blank" rel="noopener">@vedanthitech</a></p>
+<a class="whatsapp insta" data-hover="Open Instagram" href="https://www.instagram.com/vedanthitech/?hl=en" target="_blank" rel="noopener">Open Instagram</a>
+</div>
+
+<div class="contact-card">
+<h3>✉️ Email</h3>
+<p>vedanthitechnursery@gmail.com</p>
+<a class="whatsapp" data-hover="Send Email" href="mailto:vedanthitechnursery@gmail.com">Send Email</a>
+</div>
+
+<div class="contact-card timing">
+<h3>🕒 Timing</h3>
+<p>Open Everyday<br>9 AM – 4 PM</p>
+</div>
+</div>
+
+<div class="map reveal">
+<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4580.7449181937045!2d75.7875463!3d21.082081100000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd9a9c2fd4ac207%3A0xe988617cddd63d88!2sVedant%20Hi%20Tech%20Nursery!5e1!3m2!1sen!2sin!4v1771140327825!5m2!1sen!2sin" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+</section>
+
+<footer>
+<p>© 2026 Vedant Hitech Nursery — All rights reserved.</p>
+</footer>
+
+<script>
+// Scroll-reveal observer
+(function(){
+	var revealEls = document.querySelectorAll('.reveal');
+	var staggerEls = document.querySelectorAll('.reveal-stagger');
+
+	var observer = new IntersectionObserver(function(entries){
+		entries.forEach(function(entry){
+			if(entry.isIntersecting){
+				entry.target.classList.add('visible');
+				observer.unobserve(entry.target);
+			}
+		});
+	},{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+
+	revealEls.forEach(function(el){observer.observe(el)});
+
+	// Staggered card reveals
+	var cardObserver = new IntersectionObserver(function(entries){
+		entries.forEach(function(entry){
+			if(entry.isIntersecting){
+				var cards = entry.target.querySelectorAll('.card, .contact-card');
+				cards.forEach(function(card,i){
+					setTimeout(function(){card.classList.add('visible')},i*120);
+				});
+				cardObserver.unobserve(entry.target);
+			}
+		});
+	},{threshold:0.1});
+
+	staggerEls.forEach(function(el){cardObserver.observe(el)});
+
+	// Add hero show class after brief delay
+	setTimeout(function(){
+		var hero = document.querySelector('.hero');
+		if(hero) hero.classList.add('show');
+	},200);
+})();
+</script>
+
+</body>
+</html>
